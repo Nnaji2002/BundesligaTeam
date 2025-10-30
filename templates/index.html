@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>Spieleranalyse & Prognose</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="bg-dark text-light">
+<div class="container py-4">
+    <h1 class="mb-4 text-center text-success">Spieleranalyse & Prognose (Top 5 Ligen)</h1>
+    <form method="get" class="row g-3 mb-4">
+        <div class="col-md-4">
+            <input type="text" name="search" class="form-control" placeholder="Spieler suchen..." value="{{ request.args.get('search', '') }}">
+        </div>
+        <div class="col-md-4">
+            <select name="league" class="form-select">
+                <option value="">Alle Ligen</option>
+                {% for l in leagues %}
+                <option value="{{ l }}" {% if l == selected_league %}selected{% endif %}>{{ l }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-4">
+            <button type="submit" class="btn btn-success w-100">Filtern</button>
+        </div>
+    </form>
+    <table class="table table-dark table-hover table-striped">
+        <thead>
+        <tr>
+            <th>Name</th>
+            <th>Liga</th>
+            <th>Minuten</th>
+            <th>xG</th>
+            <th>Ballgewinne/90</th>
+            <th>Rating (ML)</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for p in players %}
+        <tr>
+            <td>{{ p['Spieler'] }}</td>
+            <td>{{ p['Liga'] }}</td>
+            <td>{{ p['Minuten'] }}</td>
+            <td>{{ p['xG'] }}</td>
+            <td>{{ p['Ballgewinne/90'] }}</td>
+            <td>{{ p['Rating']|round(2) }}</td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

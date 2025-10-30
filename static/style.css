@@ -1,0 +1,38 @@
+body { background: #fff !important; }
+.table-dark th, .table-dark td { vertical-align: middle; }
+.btn-success { background: #00ff99; border: none; color: #222; }
+.btn-success:hover { background: #00cc77; color: #fff; }
+h1 { color: #222 !important; }
+/* Card-Design für Mannschaften */
+.mannschaft-card {
+	background: #fff;
+	border-radius: 18px;
+	box-shadow: 0 8px 32px 0 rgba(0,0,0,0.32), 0 2px 8px 0 rgba(0,0,0,0.18);
+	min-height: 120px;
+	min-width: 220px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+	margin-bottom: 0.5rem;
+	transition: transform 0.13s, box-shadow 0.13s;
+	border: none;
+	text-decoration: none;
+	cursor: pointer;
+}
+.mannschaft-card:hover {
+	transform: translateY(-4px) scale(1.04);
+	box-shadow: 0 16px 48px 0 rgba(0,0,0,0.38);
+	background: #f7f7f7;
+}
+.mannschaft-name {
+	font-size: 1.25rem;
+	font-weight: 600;
+	color: #222;
+	letter-spacing: 0.5px;
+	font-family: 'Segoe UI', 'Roboto', Arial, sans-serif;
+	transition: color 0.15s;
+}
+.mannschaft-card:hover .mannschaft-name {
+	color: #111;
+}
